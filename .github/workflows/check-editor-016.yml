@@ -1,12 +1,12 @@
-name: Check VS Code 0.1.6 in English on Mac
+name: Check VS Code 0.1.6 in English on macOS 26
 'on':
   push:
-    branches: ['candidate/vscode-016-i18n-20261218']
+    branches: ['candidate/vscode-016-macos26-20261218']
 permissions:
   contents: read
 jobs:
   editor:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
