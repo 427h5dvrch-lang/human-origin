@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-auxT6/qXR6Lz1RT119cRWJp5v9TgJEa/3BL393ZJdjA='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>HumanOrigin • Deux invitations / Two invitations</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#103b34;background:#f8f6ef;font:16px/1.5 system-ui,sans-serif}
+body{max-width:930px;margin:auto;padding:16px clamp(14px,4vw,36px) 28px}
+header,.pair,.section,.links,nav{display:flex;align-items:center;gap:12px}
+header{border-bottom:1px solid #c9d4ca;justify-content:space-between;padding:0 0 15px}
+header strong{letter-spacing:-.7px;font-size:21px}
+header strong span{color:#b24b2c}
+button,a,summary{font:inherit;cursor:pointer}
+a{color:inherit;text-underline-offset:.2em}
+button{color:inherit;background:transparent;border:1px solid #8a9f94;border-radius:8px;min-height:44px;padding:.5em 1em;font-weight:600}
+nav{gap:4px}nav button{min-width:44px;font-size:14px;padding:8px;border-color:transparent}
+nav button[aria-pressed=true],.select{background:#103b34;color:white}
+button:hover,a:hover,summary:hover{text-decoration:underline}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #be541a;outline-offset:3px}
+button:disabled{opacity:.68}
+p,h1,h2{margin:0}
+#eyebrow{margin:24px 0 9px;text-transform:uppercase;letter-spacing:1.75px;font-size:12px;color:#934124;font-weight:750}
+h1{font:normal clamp(32px,5vw,47px)/1.07 Georgia,serif;letter-spacing:-1px;text-wrap:balance}
+#lead{max-width:740px;font-size:17px;margin:12px 0 18px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px}
+article{background:white;border:1px solid #c7d6ce;box-shadow:0 5px 16px #28493c09;padding:clamp(15px,3vw,24px);border-radius:14px;min-width:0;display:flex;flex-direction:column}
+article[data-state=yes]{border-color:#0c724f;box-shadow:inset 0 0 0 1px #0c724f}
+article[data-state=no]{border-color:#ab4a25}
+.name{font-size:14px;color:#475f56;letter-spacing:.1px}
+.name b{margin-right:8px;color:#103b34;border:1px solid #aebfb7;display:inline-block;text-align:center;min-width:27px;border-radius:5px}
+h2{font:normal clamp(22px,3vw,28px)/1.2 Georgia,serif;letter-spacing:-.6px;margin:19px 0 10px}
+main section{flex:1}
+.time{font-weight:700;display:inline-block;background:#ffecbc;padding:0 5px;margin:3px 0}
+.select{margin-top:19px;width:100%}
+.result{font-weight:740;margin-top:12px}
+article[data-state=no] .result{color:#934124}
+.fingerprint{display:block;color:#455d53;margin-top:4px;font:13px/1.4 ui-monospace,monospace;overflow-wrap:anywhere;white-space:normal}
+#message{font-size:17px;font-weight:680;flex:1}
+.section{justify-content:space-between;flex-wrap:wrap;margin:15px 0}
+#message:empty{display:none}
+#reset{margin-left:auto}
+details{border-block:1px solid #cbd4cb;padding:10px 0;font-size:14px}
+summary{font-weight:650;padding:7px 0}
+details p{margin:8px 0}
+details .links{margin-bottom:8px}
+.links{flex-wrap:wrap;gap:8px 21px;font-weight:650}
+footer{padding-top:18px}
+footer p{font-size:14px;margin-bottom:8px;max-width:780px}
+#privacy{color:#475f56;margin-bottom:12px}
+[hidden]{display:none!important}
+@media(max-width:610px){.pair{grid-template-columns:1fr;gap:12px}h2{margin:11px 0 6px}.select{margin-top:12px}#eyebrow{margin-top:18px;letter-spacing:1px}#message{flex-basis:100%}#reset{margin-left:0}article{padding:16px}}
+</style>
+</head>
+<body>
+<header><strong>Human<span>Origin</span></strong><nav><button id="fr" lang="fr" aria-label="Français">FR</button><button id="en" lang="en" aria-label="English">EN</button></nav></header>
+<noscript>Activez JavaScript pour comparer les fichiers. Enable JavaScript to compare the files.</noscript>
+<main id="app" hidden>
+<p id="eyebrow"></p>
+<h1 id="title"></h1>
+<p id="lead"></p>
+<div class="pair">
+<article id="card0"><div class="name"><b>A</b>Invitation-A.docx</div><section><h2 id="heading0"></h2><p id="date0"></p><p class="time" id="time0"></p><p id="where0"></p></section><button class="select" id="choose0"></button><div class="result" id="result0" hidden></div><code class="fingerprint" id="hash0" hidden></code></article>
+<article id="card1"><div class="name"><b>B</b>Invitation-B.docx</div><section><h2 id="heading1"></h2><p id="date1"></p><p class="time" id="time1"></p><p id="where1"></p></section><button class="select" id="choose1"></button><div class="result" id="result1" hidden></div><code class="fingerprint" id="hash1" hidden></code></article>
+</div>
+<div class="section"><p id="message" role="status" aria-live="polite"></p><button id="reset"></button></div>
+<details><summary id="method"></summary><p id="detail"></p><strong id="refTitle"></strong><code class="fingerprint" id="reference"></code><p id="download"></p><div class="links"><a id="save0" download="Invitation-A.docx"></a><a id="save1" download="Invitation-B.docx"></a></div></details>
+</main>
+<footer><p id="limit"></p><p id="privacy"></p><div class="links"><a id="trial" rel="noreferrer noopener" href="https://humanorigin.io/telecharger" target="_blank"></a><a id="verify" rel="noreferrer noopener" href="https://verify.humanorigin.io/" target="_blank"></a></div></footer>
+<script>
+"use strict";
+const samples={"fr":{"reference":"acb47564f8247d28232f765bc6c22200f498e61e182f480297184cbc1c573496","samples":[{"lines":["Atelier de photographie","Samedi 16 janvier 2027","Accueil à 9 h 15","Studio 3 · Entrée côté jardin"],"docx":"UEsDBBQAAAAIAAAAIVz3S4B1wgAAAHYBAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbH2QuQ7CMAyGX6XKiqgRAwOiLMAKDLyAlbptRC7FLsfbk3INCBjt//gsLw7XSFxcnPVcqU4kzgFYd+SQyxDJZ6UJyaHkMbUQUR+xJZhOJjPQwQt5GcvQoZaLNTXYWyk2l7xmE3ylEllWxephHFiVwhit0ShZh5OvPyjjJ6HMybuHOxN5lA0KvhIG5TfgmdudKCVTU7HHJFt02QXnkGqog+5dTpb/a77cGZrGaHrnh7aYgiZm41tny7fi0PjX/XB/9/IGUEsDBBQAAAAIAAAAIVxhey9DiQAAAPIAAAALAAAAX3JlbHMvLnJlbHONzzsOAiEQBuCrEA6ws1pYGKCy2dZ4AQLDIy6PDBj19lJYrMbCcuaffH9GnHHVPZbcQqyNPdKam+Sh93oEaCZg0m0qFfNIXKGk+xjJQ9Xmqj3Cfp4PQFuDK7E12WIlp8XuOLs8K/5jF+eiwVMxt4S5/6j4uhiyJo9d8nshC/a9ngbLQQn4eFG9AFBLAwQUAAAACAAAACFc+8r8LM8AAABfAQAAEQAAAHdvcmQvZG9jdW1lbnQueG1shZDBasMwDIZfRfQB5jSjLQtZoIfdC3sCz9Zij9gysrJsb7Nr74Xemxdb3B0GY9DLJ6SfXz9SOzWWzBgwCnyEIeZmelw5kdQolY3DoPMdJYyL9koctCwt92oitonJYM4+9mFQdVVtVdA+rrp2al7IfpaaCrhAur3g4JHBIiRHQj3r5Dy2qoiFfGX663vWAa2H9RbedHwvG+qq3t207Y0Z0Q8wf8EDOFhvbgfJaD3BPVzO8BSF5yOCmU8yH5dktj7+uyGjkQOr6+DnbPX70u4bUEsBAhQDFAAAAAgAAAAhXPdLgHXCAAAAdgEAABMAAAAAAAAAAAAAAIABAAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECFAMUAAAACAAAACFcYXsvQ4kAAADyAAAACwAAAAAAAAAAAAAAgAHzAAAAX3JlbHMvLnJlbHNQSwECFAMUAAAACAAAACFc+8r8LM8AAABfAQAAEQAAAAAAAAAAAAAAgAGlAQAAd29yZC9kb2N1bWVudC54bWxQSwUGAAAAAAMAAwC5AAAAowIAAAAA"},{"lines":["Atelier de photographie","Samedi 16 janvier 2027","Accueil à 9 h 45","Studio 3 · Entrée côté jardin"],"docx":"UEsDBBQAAAAIAAAAIVz3S4B1wgAAAHYBAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbH2QuQ7CMAyGX6XKiqgRAwOiLMAKDLyAlbptRC7FLsfbk3INCBjt//gsLw7XSFxcnPVcqU4kzgFYd+SQyxDJZ6UJyaHkMbUQUR+xJZhOJjPQwQt5GcvQoZaLNTXYWyk2l7xmE3ylEllWxephHFiVwhit0ShZh5OvPyjjJ6HMybuHOxN5lA0KvhIG5TfgmdudKCVTU7HHJFt02QXnkGqog+5dTpb/a77cGZrGaHrnh7aYgiZm41tny7fi0PjX/XB/9/IGUEsDBBQAAAAIAAAAIVxhey9DiQAAAPIAAAALAAAAX3JlbHMvLnJlbHONzzsOAiEQBuCrEA6ws1pYGKCy2dZ4AQLDIy6PDBj19lJYrMbCcuaffH9GnHHVPZbcQqyNPdKam+Sh93oEaCZg0m0qFfNIXKGk+xjJQ9Xmqj3Cfp4PQFuDK7E12WIlp8XuOLs8K/5jF+eiwVMxt4S5/6j4uhiyJo9d8nshC/a9ngbLQQn4eFG9AFBLAwQUAAAACAAAACFczMMGN88AAABfAQAAEQAAAHdvcmQvZG9jdW1lbnQueG1shZDBTsMwDIZfxdoDkFLYEFWptAP3STxBSEwT1MSR467sbXbdfRJ3+mI044CEkHb5LPvX7192OzWWzBgwCnyEIeZmelo5kdQolY3DoPMNJYyL9kYctCwt92oitonJYM4+9mFQdVVtVNA+rrp2al7JHkpNBVwg3VZw8MhgEZIjoZ51ch5bVcRCvjD99b3ogNbD7QbeddyXDXVVP1y1bY0Z0Q8wH+ERHNyvrwfJaD3BHXx9wnMUnk8IZj7LfFqS2fr474aMRnasLoOfs9XvS7tvUEsBAhQDFAAAAAgAAAAhXPdLgHXCAAAAdgEAABMAAAAAAAAAAAAAAIABAAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECFAMUAAAACAAAACFcYXsvQ4kAAADyAAAACwAAAAAAAAAAAAAAgAHzAAAAX3JlbHMvLnJlbHNQSwECFAMUAAAACAAAACFczMMGN88AAABfAQAAEQAAAAAAAAAAAAAAgAGlAQAAd29yZC9kb2N1bWVudC54bWxQSwUGAAAAAAMAAwC5AAAAowIAAAAA"}]},"en":{"reference":"508059c6c2de13113d6131283613fbe7733dae42bfd4b90bc6f086f20fc970e4","samples":[{"lines":["Photography workshop","Saturday, January 16, 2027","Doors open at 9:15 a.m.","Studio 3 · Garden entrance"],"docx":"UEsDBBQAAAAIAAAAIVz3S4B1wgAAAHYBAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbH2QuQ7CMAyGX6XKiqgRAwOiLMAKDLyAlbptRC7FLsfbk3INCBjt//gsLw7XSFxcnPVcqU4kzgFYd+SQyxDJZ6UJyaHkMbUQUR+xJZhOJjPQwQt5GcvQoZaLNTXYWyk2l7xmE3ylEllWxephHFiVwhit0ShZh5OvPyjjJ6HMybuHOxN5lA0KvhIG5TfgmdudKCVTU7HHJFt02QXnkGqog+5dTpb/a77cGZrGaHrnh7aYgiZm41tny7fi0PjX/XB/9/IGUEsDBBQAAAAIAAAAIVxhey9DiQAAAPIAAAALAAAAX3JlbHMvLnJlbHONzzsOAiEQBuCrEA6ws1pYGKCy2dZ4AQLDIy6PDBj19lJYrMbCcuaffH9GnHHVPZbcQqyNPdKam+Sh93oEaCZg0m0qFfNIXKGk+xjJQ9Xmqj3Cfp4PQFuDK7E12WIlp8XuOLs8K/5jF+eiwVMxt4S5/6j4uhiyJo9d8nshC/a9ngbLQQn4eFG9AFBLAwQUAAAACAAAACFcdakxYMoAAABgAQAAEQAAAHdvcmQvZG9jdW1lbnQueG1shZDBasMwDIZfRfRc4jRjHTNZToPBToU+gWp7cVhtGVkhy5P1vieb3R4GY9DLL6SfD0l/v2hLZg4uCnyFc8x6edl4kaSVysa7gLmh5GLxPogDSml5VAuxTUzG5TzFMZxV17Z7FXCKm6Ff9InsWmuqwlVkOHgSGhmTX6Hgn9lT6lV1qvJV01/oiDKzxXUL7xhn5BV2+y10bfd0F30l4gz1dkCBZ717BGxCc3+lzHYieIDvC7wh28KXcBijcf+y2Rk5sLoObn+r30yHH1BLAQIUAxQAAAAIAAAAIVz3S4B1wgAAAHYBAAATAAAAAAAAAAAAAACAAQAAAABbQ29udGVudF9UeXBlc10ueG1sUEsBAhQDFAAAAAgAAAAhXGF7L0OJAAAA8gAAAAsAAAAAAAAAAAAAAIAB8wAAAF9yZWxzLy5yZWxzUEsBAhQDFAAAAAgAAAAhXHWpMWDKAAAAYAEAABEAAAAAAAAAAAAAAIABpQEAAHdvcmQvZG9jdW1lbnQueG1sUEsFBgAAAAADAAMAuQAAAJ4CAAAAAA=="},{"lines":["Photography workshop","Saturday, January 16, 2027","Doors open at 9:45 a.m.","Studio 3 · Garden entrance"],"docx":"UEsDBBQAAAAIAAAAIVz3S4B1wgAAAHYBAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbH2QuQ7CMAyGX6XKiqgRAwOiLMAKDLyAlbptRC7FLsfbk3INCBjt//gsLw7XSFxcnPVcqU4kzgFYd+SQyxDJZ6UJyaHkMbUQUR+xJZhOJjPQwQt5GcvQoZaLNTXYWyk2l7xmE3ylEllWxephHFiVwhit0ShZh5OvPyjjJ6HMybuHOxN5lA0KvhIG5TfgmdudKCVTU7HHJFt02QXnkGqog+5dTpb/a77cGZrGaHrnh7aYgiZm41tny7fi0PjX/XB/9/IGUEsDBBQAAAAIAAAAIVxhey9DiQAAAPIAAAALAAAAX3JlbHMvLnJlbHONzzsOAiEQBuCrEA6ws1pYGKCy2dZ4AQLDIy6PDBj19lJYrMbCcuaffH9GnHHVPZbcQqyNPdKam+Sh93oEaCZg0m0qFfNIXKGk+xjJQ9Xmqj3Cfp4PQFuDK7E12WIlp8XuOLs8K/5jF+eiwVMxt4S5/6j4uhiyJo9d8nshC/a9ngbLQQn4eFG9AFBLAwQUAAAACAAAACFcIOWdm8sAAABgAQAAEQAAAHdvcmQvZG9jdW1lbnQueG1shZDBasMwDIZfRfRc4izrOmaynAaDnQp7As324rDaMrJCmifrvU82uzsMxqCXX0g/H5L+ftGWzBxcFDiFY8x6ed54kaSVysa7gLmh5GLxPokDSml5VAuxTUzG5TzFMRxV17Z7FXCKm6Ff9AfZtdZUhavIcPAkNDImv0LBv7Kn1KvqVOWrpr/QO8rMFtctvGGckVe422+ha7vHm+gLEWeotwMKPOndA2ATmtsrZbYTwT1czvCKbAtfwmGMxv3LZmfkwOo6+Plb/WY6fANQSwECFAMUAAAACAAAACFc90uAdcIAAAB2AQAAEwAAAAAAAAAAAAAAgAEAAAAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLAQIUAxQAAAAIAAAAIVxhey9DiQAAAPIAAAALAAAAAAAAAAAAAACAAfMAAABfcmVscy8ucmVsc1BLAQIUAxQAAAAIAAAAIVwg5Z2bywAAAGABAAARAAAAAAAAAAAAAACAAaUBAAB3b3JkL2RvY3VtZW50LnhtbFBLBQYAAAAAAwADALkAAACfAgAAAAA="}]}};
+const copy={
+fr:{
+eyebrow:"Exercice fictif · Comparaison locale",
+title:"Quelle invitation a été envoyée ?",
+lead:"Vous avez reçu deux versions de la même invitation. L’heure d’ouverture change. Choisissez A ou B pour comparer les deux fichiers avec l’empreinte de l’envoi.",
+choose:"Je choisis ",chosen:"Votre choix",yes:"Même empreinte",no:"Empreinte différente",
+pending:"Calcul en cours…",answer:l=>"L’invitation "+l+" correspond à l’envoi de l’exercice. L’autre indique une heure différente.",
+error:"Comparaison impossible. Ouvrez ce fichier dans un navigateur récent compatible avec Web Crypto.",
+reset:"Permuter A et B",method:"Comment retrouver la bonne version ?",
+detail:"Les deux documents Word sont inclus dans cette page. Votre navigateur calcule l’empreinte SHA-256 de chaque fichier et la compare à la référence fournie pour cet exercice. Une nouvelle sauvegarde peut modifier l’empreinte, même si le texte reste identique.",
+refTitle:"Empreinte de référence",download:"Pour refaire le calcul, téléchargez les deux fichiers fictifs et conservez-les sans les réenregistrer.",
+save:"Télécharger ",limit:"Cet exercice compare des fichiers. Il ne contient aucune preuve HumanOrigin et ne permet pas de savoir qui a écrit le texte ni quelle heure est correcte.",
+privacy:"Tout se passe sur votre appareil. Seuls les deux liens ci-dessous ouvrent des pages en ligne.",
+trial:"Essayer HumanOrigin avec Word",verify:"Ouvrir Verify avec ma propre preuve"
+},
+en:{
+eyebrow:"Fictional example · Local comparison",
+title:"Which invitation was sent?",
+lead:"You have two copies of a workshop invitation. The opening time differs. Pick A or B to compare both files with the fingerprint of the one that was sent.",
+choose:"I choose ",chosen:"Your choice",yes:"Same fingerprint",no:"Different fingerprint",
+pending:"Comparing files…",answer:l=>"Invitation "+l+" matches the file sent in this exercise. The other gives a different opening time.",
+error:"Unable to compare. Open this file in a recent browser with Web Crypto support.",
+reset:"Swap A and B",method:"How does the comparison work?",
+detail:"This page includes both Word documents. Your browser calculates the SHA-256 fingerprint of each file and compares it with the reference supplied for this exercise. Saving a document again can change its fingerprint even when the text stays the same.",
+refTitle:"Reference fingerprint",download:"To repeat the calculation, download both sample files and keep them as received.",
+save:"Download ",limit:"This exercise compares files. It contains no HumanOrigin proof and cannot tell you who wrote the text or which time is correct.",
+privacy:"The exercise runs on your device. Only the two links below open online pages.",
+trial:"Try HumanOrigin with Word",verify:"Open Verify with my own proof"
+}};
+const el=id=>document.getElementById(id);
+let lang=navigator.language.toLowerCase().startsWith("fr")?"fr":"en";
+let order=[1,0],epoch=0,choice=-1,phase="ready",hashes=[];
+function render(){
+ const t=copy[lang],set=samples[lang];
+ document.documentElement.lang=lang;
+ document.title=t.title+" · HumanOrigin";
+ for(const key of ["eyebrow","title","lead","reset","method","detail","refTitle","download","limit","privacy","trial","verify"])el(key).textContent=t[key];
+ for(const l of ["fr","en"])el(l).setAttribute("aria-pressed",String(l===lang));
+ el("reference").textContent=set.reference;
+ const done=phase==="done";
+ for(let i=0;i<2;i++){
+  const doc=set.samples[order[i]],letter="AB"[i];
+  ["heading","date","time","where"].forEach((key,j)=>el(key+i).textContent=doc.lines[j]);
+  const button=el("choose"+i);
+  button.textContent=done&&i===choice?t.chosen+" · "+letter:t.choose+letter;
+  button.disabled=phase==="busy";
+  button.setAttribute("aria-pressed",String(done&&i===choice));
+  el("save"+i).href="data:application/vnd.openxmlformats-officedocument.wordprocessingml.document;base64,"+doc.docx;
+  el("save"+i).textContent=t.save+letter+" (.docx)";
+  const state=done?(hashes[i]===set.reference?"yes":"no"):"";
+  el("card"+i).dataset.state=state;
+  el("result"+i).hidden=el("hash"+i).hidden=!done;
+  el("result"+i).textContent=done?t[state]:"";
+  el("hash"+i).textContent=done?hashes[i]:"";
+ }
+ el("message").textContent=done?t.answer("AB"[hashes.indexOf(set.reference)]):phase==="busy"?t.pending:phase==="error"?t.error:"";
+ el("app").hidden=false;
+}
+async function fingerprint(doc){
+ const bytes=Uint8Array.from(atob(doc.docx),c=>c.charCodeAt(0));
+ const out=await crypto.subtle.digest("SHA-256",bytes);
+ return Array.from(new Uint8Array(out),n=>n.toString(16).padStart(2,"0")).join("");
+}
+async function compare(i){
+ const token=++epoch;
+ choice=i;phase="busy";render();
+ const set=samples[lang];
+ try{
+  const result=await Promise.all(order.map(n=>fingerprint(set.samples[n])));
+  if(token!==epoch)return;
+  if(result.filter(hash=>hash===set.reference).length!==1)throw Error();
+  hashes=result;phase="done";
+ }catch{
+  if(token!==epoch)return;
+  phase="error";hashes=[];
+ }
+ render();
+}
+function reset(){epoch++;phase="ready";hashes=[];choice=-1;render()}
+for(const i of [0,1])el("choose"+i).onclick=()=>compare(i);
+for(const l of ["fr","en"])el(l).onclick=()=>{if(lang!==l){lang=l;reset()}};
+el("reset").onclick=()=>{order.reverse();reset()};
+render();
+</script>
+</body>
+</html>

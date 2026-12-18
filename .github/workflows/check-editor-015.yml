@@ -1,0 +1,31 @@
+name: Check VS Code 0.1.5 on Mac and local Word comparison
+'on':
+  push:
+    branches: ['candidate/vscode-015-public-20261218']
+permissions:
+  contents: read
+jobs:
+  editor:
+    runs-on: macos-15
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: bash checks/mac.sh
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          echo 'b7293211fe17b21e65019606c001e6d587976c71072c800ae569327725d6be80  examples/HumanOrigin-Compare.html' | sha256sum --check
+          cd checks
+          npm install --ignore-scripts --no-save --no-audit --no-fund --package-lock=false playwright-core@1.56.1
+          cd ..
+          node checks/compare.cjs
