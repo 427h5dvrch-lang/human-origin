@@ -43,7 +43,7 @@ Evidence relates to observed events and the exact file. It cannot establish auth
 
 ## Visual Studio Code
 
-[Télécharger l’aperçu 0.1.5 pour macOS · Download the macOS preview](https://github.com/427h5dvrch-lang/human-origin/releases/download/vscode-0.1.5/humanorigin-vscode-0.1.5.vsix) · [Confidentialité](downloads/CONFIDENTIALITE.md) · [Licence](downloads/LICENSE.txt)
+[Télécharger l’aperçu 0.1.5 pour macOS · Download the macOS preview](https://github.com/427h5dvrch-lang/human-origin/releases/download/vscode-0.1.5/humanorigin-vscode-0.1.5.vsix) · [Confidentialité](downloads/CONFIDENTIALITE.md) · [Privacy](downloads/PRIVACY.md) · [Licence](downloads/LICENSE.txt)
 
 SHA-256 · `46efb6d453b4f1b2252e5729380bbcd33d000884fc64ae448bc16b8f732b0645`
 
