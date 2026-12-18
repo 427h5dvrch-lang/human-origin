@@ -43,7 +43,7 @@ Evidence relates to observed events and the exact file. It cannot establish auth
 
 ## Visual Studio Code
 
-[Télécharger l’aperçu 0.1.5 pour macOS · Download the macOS preview](https://raw.githubusercontent.com/427h5dvrch-lang/human-origin/95536035b8f255cff77836eb20e5afdc954afca9/downloads/humanorigin-vscode-0.1.5.vsix) · [Confidentialité](downloads/CONFIDENTIALITE.md) · [Licence](downloads/LICENSE.txt)
+[Télécharger l’aperçu 0.1.5 pour macOS · Download the macOS preview](https://github.com/427h5dvrch-lang/human-origin/releases/download/vscode-0.1.5/humanorigin-vscode-0.1.5.vsix) · [Confidentialité](downloads/CONFIDENTIALITE.md) · [Licence](downloads/LICENSE.txt)
 
 SHA-256 · `46efb6d453b4f1b2252e5729380bbcd33d000884fc64ae448bc16b8f732b0645`
 
@@ -60,6 +60,10 @@ Version 0.1.5 omits folder names in new Records and refuses to overwrite an exis
 **Before sharing older evidence**, inspect the JSON locally. A Record created with version 0.1.2 may include folder names or a full path. Keep it private if it contains sensitive information. Leave the Record unchanged. Always save a new Record to a separate, unused file to protect the source document.
 
 ### Intégration · Developer example
+
+[Télécharger les quatre fichiers · Download the four files (ZIP)](https://github.com/427h5dvrch-lang/human-origin/raw/refs/heads/main/downloads/HumanOrigin-Verify-VSCode.zip) · [Tests et code · Tests and source](examples/verify-vscode/)
+
+SHA-256 · `ad951faafed1700f9689da8d915d55eb36f588dfccf661a8a7bef4b046b01446`
 
 [Contrôle local pour un formulaire ou une application Node.js](examples/verify-vscode/). Repérez une mauvaise paire fichier et preuve avant l’envoi. La vérification de signature se fait séparément dans Verify.
 
