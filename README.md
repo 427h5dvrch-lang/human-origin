@@ -6,6 +6,8 @@
 
 **Quelle version du document avez-vous reçue ?** HumanOrigin enregistre certains éléments du travail effectué avec votre accord et relie une preuve au fichier final. Le destinataire peut contrôler la correspondance dans [Verify](https://verify.humanorigin.io/) sans compte ni installation.
 
+[Télécharger l’exercice bilingue « Deux invitations »](https://github.com/427h5dvrch-lang/human-origin/raw/95536035b8f255cff77836eb20e5afdc954afca9/examples/HumanOrigin-Compare.html). Enregistrez le fichier HTML et ouvrez-le dans un navigateur récent. Il compare deux exemples Word fictifs sur votre appareil, sans preuve HumanOrigin. Pour une vérification réelle, suivez les étapes ci-dessous.
+
 ### Créer une preuve avec Word
 
 Utilisez Microsoft Word pour ordinateur. Téléchargez l’application adaptée à votre poste puis connectez Word depuis HumanOrigin.
@@ -27,6 +29,8 @@ La preuve porte sur les éléments observés et le fichier précis auquel elle e
 
 **Which version did you receive?** HumanOrigin records selected events with your consent and binds evidence to the final file. Recipients can check the file in [Verify](https://verify.humanorigin.io/) without an account or installation.
 
+[Download the “Two invitations” exercise](https://github.com/427h5dvrch-lang/human-origin/raw/95536035b8f255cff77836eb20e5afdc954afca9/examples/HumanOrigin-Compare.html). Save the HTML file and open it in a recent browser. It compares two fictional Word files locally using their fingerprints. It contains no HumanOrigin proof. To test a real proof, follow the steps below.
+
 ### Create evidence with Word
 
 Use Microsoft Word for desktop. Install [HumanOrigin 0.3.8 for Apple silicon Macs](https://github.com/427h5dvrch-lang/human-origin/releases/download/v0.3.8/HumanOrigin_0.3.8_aarch64.dmg) or [0.3.7 for Windows x64](https://github.com/427h5dvrch-lang/human-origin/releases/download/v0.3.7/HumanOrigin_0.3.7_aarch64.dmg) and connect Word from the app. Mac users may need to install 0.3.8 manually.
@@ -38,6 +42,18 @@ Use Microsoft Word for desktop. Install [HumanOrigin 0.3.8 for Apple silicon Mac
 Evidence relates to observed events and the exact file. It cannot establish authorship, rule out AI assistance or guarantee originality or truth. A PDF export is a separate file.
 
 ## Visual Studio Code
+
+[Télécharger l’aperçu 0.1.5 pour macOS · Download the macOS preview](https://raw.githubusercontent.com/427h5dvrch-lang/human-origin/95536035b8f255cff77836eb20e5afdc954afca9/downloads/humanorigin-vscode-0.1.5.vsix) · [Confidentialité](downloads/CONFIDENTIALITE.md) · [Licence](downloads/LICENSE.txt)
+
+SHA-256 · `46efb6d453b4f1b2252e5729380bbcd33d000884fc64ae448bc16b8f732b0645`
+
+**Installer et essayer.** Dans VS Code 1.80 ou ultérieur sur Mac, ouvrez la palette de commandes avec ⇧⌘P et choisissez « Installer à partir de VSIX ». Ouvrez un fichier texte local déjà enregistré. Avant d’écrire, lancez « HumanOrigin : observer CE document » et confirmez votre choix. Modifiez le texte, enregistrez-le et choisissez « clôturer et écrire le Record ». Sur [Verify](https://verify.humanorigin.io/), sélectionnez ensemble le fichier et sa preuve JSON.
+
+**Install and try it.** In VS Code 1.80 or later on Mac, press ⇧⌘P and select “Extensions: Install from VSIX”. Open a saved local text file. Run the command containing “observer CE document” before editing, read the limits and consent. Edit and save. Choose “clôturer et écrire le Record” and save the proof separately. Select both files together in [Verify](https://verify.humanorigin.io/). The extension uses French commands.
+
+La version 0.1.5 exclut les dossiers des nouvelles preuves et refuse d’écraser un fichier existant. La signature utilise une clé d’essai éphémère. Le nom du fichier et les horaires restent visibles dans la preuve.
+
+Version 0.1.5 omits folder names in new Records and refuses to overwrite an existing file. It uses a temporary test signing key. File names and timestamps remain visible in the Record.
 
 **Avant de partager une ancienne preuve**, inspectez le JSON localement. Un Record créé avec la version 0.1.2 peut inclure des noms de dossiers ou un chemin complet. Gardez-le privé s’il contient des informations sensibles. Ne modifiez pas la preuve. Enregistrez toujours le Record sous un nom distinct et neuf pour préserver le document source.
 

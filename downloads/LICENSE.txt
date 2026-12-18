@@ -1,0 +1,16 @@
+# Licence d'utilisation — HumanOrigin pour VS Code
+
+Version 0.1.0 — 16 novembre 2026
+
+Copyright © 2026 HumanOrigin. Tous droits réservés.
+
+1. **Licence accordée.** HumanOrigin vous accorde une licence personnelle, non exclusive, non transférable et gratuite pour installer et utiliser cette extension dans Visual Studio Code, à des fins personnelles ou professionnelles.
+2. **Restrictions.** Sauf dans la mesure où la loi l'autorise expressément, vous ne pouvez pas redistribuer, vendre, louer, sous-licencier, modifier, décompiler ou désassembler l'extension, ni en publier une version dérivée.
+3. **Propriété.** L'extension, son code et la marque HumanOrigin restent la propriété de HumanOrigin.
+4. **Aperçu, sans garantie.** L'extension est fournie « en l'état », sous forme d'aperçu, sans garantie d'aucune sorte. Cette version est destinée à macOS uniquement. Une preuve HumanOrigin établit seulement ce qu'elle déclare établir ; elle n'atteste notamment ni frappe humaine, ni absence d'intelligence artificielle, ni identité de l'auteur.
+5. **Responsabilité.** Dans les limites permises par la loi, HumanOrigin n'est pas responsable des dommages indirects liés à l'utilisation de l'extension.
+6. **Données.** L'extension n'envoie aucune donnée sur un réseau. Ce qu'elle enregistre, et où, est décrit dans le fichier CONFIDENTIALITE.md fourni avec elle.
+7. **Fin.** La licence prend fin si vous n'en respectez pas les conditions. Il vous suffit alors de désinstaller l'extension.
+8. **Droit applicable.** Droit français.
+
+Contact : contact@humanorigin.io
