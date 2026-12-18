@@ -18,7 +18,7 @@ mkdir -p "$exts" "$profile/User" "$HO_EXAMPLE"
 echo '{"telemetry.telemetryLevel":"off","extensions.autoUpdate":false,"extensions.autoCheckUpdates":false,"update.mode":"none"}' > "$profile/User/settings.json"
 "$cli" --extensions-dir "$exts" --user-data-dir "$profile" --install-extension "$pkg"
 "$cli" --extensions-dir "$exts" --user-data-dir "$profile" --list-extensions --show-versions | grep -Fx 'humanorigin.humanorigin-vscode@0.1.5'
-"$elec" --extensions-dir="$exts" --user-data-dir="$profile" --skip-welcome --skip-release-notes --extensionDevelopmentPath="$PWD/checks/harness" --extensionTestsPath="$PWD/checks/host.cjs" "$HO_EXAMPLE"
+"$elec" --extensions-dir="$exts" --user-data-dir="$profile" --skip-welcome --skip-release-notes --extensionDevelopmentPath="$PWD/checks/harness" --extensionTestsPath="$PWD/checks/host.cjs" --new-window
 node examples/verify-vscode/check.mjs "$HO_EXAMPLE/fictional-folder/invitation.txt" "$HO_EXAMPLE/record.json" en
 echo '01:00' > "$HO_EXAMPLE/fictional-folder/invitation.txt"
 if node examples/verify-vscode/check.mjs "$HO_EXAMPLE/fictional-folder/invitation.txt" "$HO_EXAMPLE/record.json" fr; then exit 1; else test "$?" -eq 1; fi

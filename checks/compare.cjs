@@ -11,6 +11,8 @@ const assert=require('node:assert/strict');
   page.on('pageerror',e=>errors.push(String(e)));
   await page.route(/^https?:/,r=>{errors.push('external request');return r.abort()});
   await page.goto(pathToFileURL("examples/HumanOrigin-Compare.html").href);
+  await page.click('#method');
+  await page.waitForSelector('#reference',{state:'visible'});
   for(const lang of ['fr','en']){
    await page.click('#'+lang);
    assert.equal(await page.locator('html').getAttribute('lang'),lang);
