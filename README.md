@@ -1,10 +1,12 @@
 # HumanOrigin
 
-[Français](#français) · [English](#english) · [Verify](https://verify.humanorigin.io/) · [Visual Studio Code](#visual-studio-code) · [Developers](examples/verify-vscode/)
+[Français](#français) · [English](#english) · [Deutsch](#deutsch) · [Verify](https://verify.humanorigin.io/) · [Visual Studio Code](#visual-studio-code) · [Developers](examples/verify-vscode/)
 
 ## Français
 
 **Quelle version du document avez-vous reçue ?** HumanOrigin enregistre certains éléments du travail effectué avec votre accord et relie une preuve au fichier final. Le destinataire peut contrôler la correspondance dans [Verify](https://verify.humanorigin.io/) sans compte ni installation.
+
+**[Défi en 30 secondes](https://humanorigin-compare.fizzynylon128.chatgpt.site/?lang=fr)** · Retrouvez l’invitation envoyée parmi deux fichiers texte qui diffèrent d’un chiffre. Votre navigateur compare leurs empreintes, sans installation ni dépôt de fichier. Cet exercice ne vérifie aucune signature.
 
 [Télécharger l’exercice bilingue « Deux invitations »](https://github.com/427h5dvrch-lang/human-origin/raw/95536035b8f255cff77836eb20e5afdc954afca9/examples/HumanOrigin-Compare.html). Enregistrez le fichier HTML et ouvrez-le dans un navigateur récent. Il compare deux exemples Word fictifs sur votre appareil, sans preuve HumanOrigin. Pour une vérification réelle, suivez les étapes ci-dessous.
 
@@ -31,6 +33,8 @@ La preuve porte sur les éléments observés et le fichier précis auquel elle e
 
 **Which version did you receive?** HumanOrigin records selected events with your consent and binds evidence to the final file. Recipients can check the file in [Verify](https://verify.humanorigin.io/) without an account or installation.
 
+**[Take the 30-second challenge](https://humanorigin-compare.fizzynylon128.chatgpt.site/?lang=en)** · Two invitations differ by one digit. Can you spot the one that was sent? Your browser compares fingerprints locally. No upload or installation is required. This exercise does not check a signature.
+
 [Download the “Two invitations” exercise](https://github.com/427h5dvrch-lang/human-origin/raw/95536035b8f255cff77836eb20e5afdc954afca9/examples/HumanOrigin-Compare.html). Save the HTML file and open it in a recent browser. It compares two fictional Word files locally using their fingerprints. It contains no HumanOrigin proof. To test a real proof, follow the steps below.
 
 ### Create evidence with Word
@@ -45,7 +49,17 @@ Use Microsoft Word for desktop. Install [HumanOrigin 0.3.8 for Apple silicon Mac
 
 Evidence relates to observed events and the exact file. It cannot establish authorship, rule out AI assistance or guarantee originality or truth. A PDF export is a separate file.
 
+## Deutsch
+
+**[Welche Einladung wurde verschickt?](https://humanorigin-compare.fizzynylon128.chatgpt.site/?lang=de)** Zwei Uhrzeiten unterscheiden sich nur in einer Ziffer. Vergleichen Sie die Fingerabdrücke direkt im Browser. Die Übung läuft ohne Installation oder Datei-Upload und prüft keine Signatur.
+
 ## Visual Studio Code
+
+**[Visual Studio Marketplace · HumanOrigin 0.1.6](https://marketplace.visualstudio.com/items?itemName=HumanOrigin.humanorigin-vscode)** · macOS · FR / EN
+
+Dans VS Code sur Mac, cherchez `@id:HumanOrigin.humanorigin-vscode` dans les extensions et choisissez la préversion 0.1.6. L’empreinte ci-dessous concerne uniquement le fichier VSIX téléchargé depuis GitHub.
+
+In VS Code on Mac, search Extensions for `@id:HumanOrigin.humanorigin-vscode` and select pre-release 0.1.6. The checksum below applies only to the GitHub VSIX.
 
 [Télécharger l’aperçu 0.1.6 pour macOS · Download the macOS preview](https://github.com/427h5dvrch-lang/human-origin/releases/download/vscode-0.1.6/humanorigin-vscode-0.1.6.vsix) · [Confidentialité](downloads/CONFIDENTIALITE.md) · [Privacy](downloads/PRIVACY.md) · [Licence](downloads/LICENSE.txt)
 
