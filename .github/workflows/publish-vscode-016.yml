@@ -27,7 +27,8 @@ jobs:
           test "$(gh api "repos/$GH_REPO/git/matching-refs/tags/$tag" --jq length)" = 0
           test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = v0.3.7
           test "$(gh api "repos/$GH_REPO/actions/runs/50349791567" --jq .conclusion)" = success
-          gh api "repos/$GH_REPO/contents/downloads/$pkg?ref=$target" -H 'Accept: application/vnd.github.raw+json' > "$pkg"
+          gh api "repos/$GH_REPO/contents/downloads/$pkg?ref=$target" --jq .content | base64 --decode > "$pkg"
+          test "$(wc -c < "$pkg")" = 59158
           echo "$expected  $pkg" | sha256sum --check
           cat > notes.md <<'END_NOTES'
           ## HumanOrigin · VS Code 0.1.6 · macOS
