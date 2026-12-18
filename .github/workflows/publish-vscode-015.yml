@@ -1,0 +1,56 @@
+name: Publish the checked VS Code 0.1.5 macOS preview
+'on':
+  push:
+    branches: ['publish/vscode-015-20261218']
+    paths: ['.github/workflows/publish-vscode-015.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  preview:
+    if: github.repository == '427h5dvrch-lang/human-origin' && github.ref == 'refs/heads/publish/vscode-015-20261218' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify the exact public package and publish only a new editor prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: 427h5dvrch-lang/human-origin
+        shell: bash
+        run: |
+          set -euo pipefail
+          target='9562416f09905699a7f34ca4da9d46c6f35b7579'
+          tag='vscode-0.1.5'
+          pkg='humanorigin-vscode-0.1.5.vsix'
+          expected='46efb6d453b4f1b2252e5729380bbcd33d000884fc64ae448bc16b8f732b0645'
+          test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$target"
+          test "$(gh api "repos/$GH_REPO/git/matching-refs/tags/$tag" --jq length)" = 0
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = v0.3.7
+          test "$(gh api "repos/$GH_REPO/actions/runs/50345565016" --jq .conclusion)" = success
+          gh api "repos/$GH_REPO/contents/downloads/$pkg?ref=$target" -H 'Accept: application/vnd.github.raw+json' > "$pkg"
+          echo "$expected  $pkg" | sha256sum --check
+          cat > notes.md <<'END_NOTES'
+          ## HumanOrigin · VS Code 0.1.5 · macOS
+          
+          **Français** — Mise à jour recommandée pour les utilisateurs de la 0.1.2. Les nouvelles preuves gardent le nom du fichier et omettent les dossiers. Si le nom choisi pour la preuve existe déjà, l’extension propose un autre nom et préserve le fichier existant. Examinez vos anciennes preuves avant de les partager. Elles peuvent contenir un chemin local.
+          
+          1. Téléchargez le fichier VSIX ci-dessous. Dans VS Code 1.80 ou ultérieur sur Mac, lancez « Extensions : Installer à partir de VSIX… ».
+          2. Ouvrez un fichier texte local déjà enregistré. Avant d’écrire, lancez « HumanOrigin : observer CE document » et donnez votre accord.
+          3. Modifiez le texte, enregistrez-le et choisissez « clôturer et écrire le Record ». Sélectionnez les deux fichiers ensemble dans [Verify](https://verify.humanorigin.io/).
+          
+          **English** — Recommended update for 0.1.2 users. New Records keep the file name without folder names. If a destination already exists, you can choose a new name. Check older Records for local paths before sharing. Updating the extension leaves existing Records unchanged.
+          
+          Install the VSIX in VS Code 1.80 or later on Mac. Open a saved local text file, run the French command “observer CE document” before editing and confirm. Edit and save, then use “clôturer et écrire le Record”. Select the file and Record together in [Verify](https://verify.humanorigin.io/).
+          
+          L’observation porte sur les événements de l’éditeur. La signature utilise une clé d’essai éphémère. Elle ne prouve ni l’identité de l’auteur ni l’absence d’IA.
+          
+          Evidence covers observed editor events. The temporary test signing key cannot establish authorship or rule out AI assistance.
+          
+          [Confidentialité](https://github.com/427h5dvrch-lang/human-origin/blob/9562416f09905699a7f34ca4da9d46c6f35b7579/downloads/CONFIDENTIALITE.md) · [Licence](https://github.com/427h5dvrch-lang/human-origin/blob/9562416f09905699a7f34ca4da9d46c6f35b7579/downloads/LICENSE.txt) · [Developer example / Intégration](https://github.com/427h5dvrch-lang/human-origin/tree/9562416f09905699a7f34ca4da9d46c6f35b7579/examples/verify-vscode)
+          
+          SHA-256 · `46efb6d453b4f1b2252e5729380bbcd33d000884fc64ae448bc16b8f732b0645`
+          END_NOTES
+          gh release create "$tag" "$pkg" --target "$target" --title "HumanOrigin for VS Code 0.1.5 · macOS Preview" --notes-file notes.md --prerelease --latest=false
+          test "$(gh api "repos/$GH_REPO/releases/tags/$tag" --jq .prerelease)" = true
+          test "$(gh api "repos/$GH_REPO/releases/tags/$tag" --jq '.assets[0].digest')" = "sha256:$expected"
+          test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = v0.3.7
