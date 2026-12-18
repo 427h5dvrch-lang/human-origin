@@ -1,0 +1,19 @@
+* { box-sizing: border-box }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #052953; background: #f5f8fc }
+main { margin: 0 auto; max-width: 700px; padding: 18px clamp(14px, 4vw, 36px) 40px }
+h1 { margin: 20px 0; font: 400 clamp(32px, 6vw, 48px)/1.08 Georgia, serif; text-wrap: balance }
+header, .developer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px }
+button { min-width: 44px; min-height: 44px; background: white; color: #042653; border: 1px solid #b2c1d3; border-radius: 12px; font: inherit; cursor: pointer; padding: 6px 12px }
+button + button { margin-left: 6px }
+button:hover { background: #dfedfb }
+button:focus-visible { outline: 3px solid #1274ab; outline-offset: 3px }
+button[aria-pressed=true] { background: #073663; color: white }
+.trial { padding: clamp(16px, 4vw, 28px); background: #e3eef9; border-radius: 20px; margin-bottom: 16px }
+.trial p:first-child { margin: 0 0 12px }
+.trial p:last-child { margin: 12px 0 0 }
+.trial p:empty { display: none }
+.trial button { font: 22px ui-monospace, monospace; padding: 10px 24px }
+.developer { margin-top: 16px; font-size: 14px }
+.developer p { margin: 0; overflow-wrap: anywhere }
+code { display: block; font-size: 15px; font-weight: bold }
+main > p { font-size: 14px; color: #475f76 }

@@ -1,6 +1,6 @@
 # HumanOrigin
 
-[Français](#français) · [English](#english) · [Deutsch](#deutsch) · [Verify](https://verify.humanorigin.io/) · [Visual Studio Code](#visual-studio-code) · [Developers](examples/verify-vscode/)
+[Français](#français) · [English](#english) · [Deutsch](#deutsch) · [Verify](https://verify.humanorigin.io/) · [Visual Studio Code](#visual-studio-code) · [Developers](#developer-examples) · [Español](https://humanorigin-compare.fizzynylon128.chatgpt.site/?lang=es) · [Italiano](https://humanorigin-compare.fizzynylon128.chatgpt.site/?lang=it)
 
 ## Français
 
@@ -52,6 +52,17 @@ Evidence relates to observed events and the exact file. It cannot establish auth
 ## Deutsch
 
 **[Welche Einladung wurde verschickt?](https://humanorigin-compare.fizzynylon128.chatgpt.site/?lang=de)** Zwei Uhrzeiten unterscheiden sich nur in einer Ziffer. Vergleichen Sie die Fingerabdrücke direkt im Browser. Die Übung läuft ohne Installation oder Datei-Upload und prüft keine Signatur.
+
+## Developer examples
+
+[Download the examples · Télécharger les exemples (ZIP)](https://github.com/427h5dvrch-lang/human-origin/raw/refs/heads/main/downloads/HumanOrigin-Developer-Examples.zip) · SHA-256 `52f02f63c8e406d9f4f2ef875666113f15edb3a5ef5983b387295255069949bc`
+
+Try two fictional appointment times in a [React and TypeScript form](examples/react-pair/) or the [standalone HTML demo](https://github.com/427h5dvrch-lang/human-origin/raw/refs/heads/main/examples/web-pair/HumanOrigin-Check.html). For a real file, compare its size and SHA-256 with a VS Code Record. Use [Verify](https://verify.humanorigin.io/) separately to check the signature. A matching fingerprint alone cannot authenticate a Record.
+
+Essayez deux heures de rendez-vous fictives dans [un formulaire React et TypeScript](examples/react-pair/) ou avec le [composant web](examples/web-pair/). Pour un vrai fichier, comparez sa taille et son empreinte avec celles déclarées dans la preuve VS Code. Ce contrôle ne valide pas la signature. Ouvrez [Verify](https://verify.humanorigin.io/) pour la vérifier séparément.
+
+- [WordPress](examples/wordpress/) · Local shortcode prototype for a disposable site. Prototype à essayer sur un site de test.
+- [Dropbox Chooser](examples/dropbox-chooser/) · Simulated file selection and downloads in tests. Essai sur compte réel à réaliser.
 
 ## Visual Studio Code
 
