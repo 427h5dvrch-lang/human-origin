@@ -23,11 +23,13 @@ jobs:
           tag='vscode-0.1.5'
           pkg='humanorigin-vscode-0.1.5.vsix'
           expected='46efb6d453b4f1b2252e5729380bbcd33d000884fc64ae448bc16b8f732b0645'
+          echo "Checking the main revision and available release tag"
           test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$target"
           test "$(gh api "repos/$GH_REPO/git/matching-refs/tags/$tag" --jq length)" = 0
           test "$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)" = v0.3.7
           test "$(gh api "repos/$GH_REPO/actions/runs/50345565016" --jq .conclusion)" = success
-          gh api "repos/$GH_REPO/contents/downloads/$pkg?ref=$target" -H 'Accept: application/vnd.github.raw+json' > "$pkg"
+          echo "Downloading the verified VSIX from GitHub by SHA"
+          gh api "repos/$GH_REPO/contents/downloads/$pkg?ref=$target" --jq .content | base64 --decode > "$pkg"
           echo "$expected  $pkg" | sha256sum --check
           cat > notes.md <<'END_NOTES'
           ## HumanOrigin · VS Code 0.1.5 · macOS
