@@ -17,6 +17,8 @@ Utilisez Microsoft Word pour ordinateur. Téléchargez l’application adaptée 
 | Mac avec puce Apple | [HumanOrigin 0.3.8 · DMG](https://github.com/427h5dvrch-lang/human-origin/releases/download/v0.3.8/HumanOrigin_0.3.8_aarch64.dmg) |
 | Windows x64 | [HumanOrigin 0.3.7 · EXE](https://github.com/427h5dvrch-lang/human-origin/releases/download/v0.3.7/HumanOrigin_0.3.7_x64-setup.exe) |
 
+[Fichiers WinGet et résultat du test Windows](manifests/README.md#français) · Le référencement dans le catalogue Microsoft reste en attente.
+
 Sur Mac, installez la 0.3.8 manuellement si la mise à jour automatique ne la propose pas. [Page de téléchargement](https://humanorigin.io/telecharger)
 
 1. Dans HumanOrigin, créez un document d’essai avant de commencer à écrire. Utilisez un texte fictif.
@@ -35,6 +37,8 @@ La preuve porte sur les éléments observés et le fichier précis auquel elle e
 
 Use Microsoft Word for desktop. Install [HumanOrigin 0.3.8 for Apple silicon Macs](https://github.com/427h5dvrch-lang/human-origin/releases/download/v0.3.8/HumanOrigin_0.3.8_aarch64.dmg) or [0.3.7 for Windows x64](https://github.com/427h5dvrch-lang/human-origin/releases/download/v0.3.7/HumanOrigin_0.3.7_x64-setup.exe) and connect Word from the app. Mac users may need to install 0.3.8 manually.
 
+[WinGet manifests and Windows installation results](manifests/README.md#english) · Microsoft catalogue listing is pending.
+
 1. Start a new test document in HumanOrigin before writing. Use fictional text.
 2. Save it in Word. Finalize it in HumanOrigin and copy the verification link.
 3. Open the link, select the original Word file, then try a copy with one date changed. Compare the results.
@@ -43,17 +47,17 @@ Evidence relates to observed events and the exact file. It cannot establish auth
 
 ## Visual Studio Code
 
-[Télécharger l’aperçu 0.1.5 pour macOS · Download the macOS preview](https://github.com/427h5dvrch-lang/human-origin/releases/download/vscode-0.1.5/humanorigin-vscode-0.1.5.vsix) · [Confidentialité](downloads/CONFIDENTIALITE.md) · [Privacy](downloads/PRIVACY.md) · [Licence](downloads/LICENSE.txt)
+[Télécharger l’aperçu 0.1.6 pour macOS · Download the macOS preview](https://github.com/427h5dvrch-lang/human-origin/releases/download/vscode-0.1.6/humanorigin-vscode-0.1.6.vsix) · [Confidentialité](downloads/CONFIDENTIALITE.md) · [Privacy](downloads/PRIVACY.md) · [Licence](downloads/LICENSE.txt)
 
-SHA-256 · `46efb6d453b4f1b2252e5729380bbcd33d000884fc64ae448bc16b8f732b0645`
+SHA-256 · `8ed247a7c10ddb876dd66cea8eec94b91ca270558582b7460edb98f79d47ca7b`
 
 **Installer et essayer.** Dans VS Code 1.80 ou ultérieur sur Mac, ouvrez la palette de commandes avec ⇧⌘P et choisissez « Installer à partir de VSIX ». Ouvrez un fichier texte local déjà enregistré. Avant d’écrire, lancez « HumanOrigin : observer CE document » et confirmez votre choix. Modifiez le texte, enregistrez-le et choisissez « clôturer et écrire le Record ». Sur [Verify](https://verify.humanorigin.io/), sélectionnez ensemble le fichier et sa preuve JSON.
 
-**Install and try it.** In VS Code 1.80 or later on Mac, press ⇧⌘P and select “Extensions: Install from VSIX”. Open a saved local text file. Run the command containing “observer CE document” before editing, read the limits and consent. Edit and save. Choose “clôturer et écrire le Record” and save the proof separately. Select both files together in [Verify](https://verify.humanorigin.io/). The extension uses French commands.
+**Install and try it.** In VS Code 1.80 or later on Mac, press ⇧⌘P and select “Extensions: Install from VSIX”. Open a saved local text file. Run “HumanOrigin: Observe this document with explicit consent” before editing, read the limits and consent. Edit and save. Choose “HumanOrigin: Finish and save the Record” and save the proof separately. Select both files together in [Verify](https://verify.humanorigin.io/). Commands, status messages and the consent prompt follow the VS Code language, with English as the fallback. Statements inside the Record remain in French.
 
-La version 0.1.5 exclut les dossiers des nouvelles preuves et refuse d’écraser un fichier existant. La signature utilise une clé d’essai éphémère. Le nom du fichier et les horaires restent visibles dans la preuve.
+Les commandes et le consentement sont disponibles en français et en anglais. Le texte des déclarations dans la preuve reste en français. Depuis la 0.1.5, l’extension exclut les dossiers des nouvelles preuves et refuse d’écraser un fichier existant. La signature utilise une clé d’essai éphémère. Le nom du fichier et les horaires restent visibles dans la preuve.
 
-Version 0.1.5 omits folder names in new Records and refuses to overwrite an existing file. It uses a temporary test signing key. File names and timestamps remain visible in the Record.
+Since 0.1.5, the extension omits folder names in new Records and refuses to overwrite an existing file. It uses a temporary test signing key. File names and timestamps remain visible in the Record.
 
 **Avant de partager une ancienne preuve**, inspectez le JSON localement. Un Record créé avec la version 0.1.2 ou 0.1.4 peut inclure des noms de dossiers ou un chemin complet. Gardez-le privé s’il contient des informations sensibles. Ne modifiez pas la preuve. Enregistrez toujours le Record sous un nom distinct et neuf pour préserver le document source.
 

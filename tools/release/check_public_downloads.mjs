@@ -12,7 +12,7 @@ const root = 'https://github.com/' + repo
 const targets = [
   ['v0.3.8', 'HumanOrigin_0.3.8_aarch64.dmg', 'macOS 0.3.8', 'HumanOrigin 0.3.8 · DMG', 'HumanOrigin 0.3.8 for Apple silicon Macs'],
   ['v0.3.7', 'HumanOrigin_0.3.7_x64-setup.exe', 'Windows 0.3.7', 'HumanOrigin 0.3.7 · EXE', '0.3.7 for Windows x64'],
-  ['vscode-0.1.5', 'humanorigin-vscode-0.1.5.vsix', 'VS Code', 'Télécharger l’aperçu 0.1.5 pour macOS · Download the macOS preview']
+  ['vscode-0.1.6', 'humanorigin-vscode-0.1.6.vsix', 'VS Code', 'Télécharger l’aperçu 0.1.6 pour macOS · Download the macOS preview']
 ]
 export async function check(readme, kit, lookup) {
   const links = [...readme.matchAll(/\[([^\]\n]+)\]\(([^)\n]+)\)/g)]
