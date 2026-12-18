@@ -1,0 +1,27 @@
+name: Test the local FR and EN file comparison component
+'on':
+  push:
+    branches: ['candidate/web-pair-20261218']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: |
+          cd examples/web-pair
+          node build.mjs
+          git diff --exit-code -- HumanOrigin-Check.html
+          node --test *.test.mjs
+      - run: |
+          cd qa
+          npm install --ignore-scripts --no-save --no-audit --no-fund --package-lock=false playwright-core@1.56.1
+          cd ..
+          node qa/check-web-pair.cjs

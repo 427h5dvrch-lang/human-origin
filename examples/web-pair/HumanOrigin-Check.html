@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Mdb5bsktGucR4Jr0V/x9yiLU3zWdGPOlQle2PHdm+sE='; style-src 'sha256-WdQCesG7tgH/mIWgCY7e+TPsCyd8GcAk+3r1ooga0VM='; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>HumanOrigin · Check a file and Record</title>
+  <style>*{box-sizing:border-box}
+:root{color:#012454;background:#fbfaf7;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+body{max-width:1112px;margin:0 auto;padding:0 clamp(16px,5vw,56px)}
+header,footer,.choices,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:18px 0}
+header{border-bottom:1px solid #dedcd5}
+strong{font-size:21px;letter-spacing:-.7px}
+main{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(34px,6vw,82px);padding:clamp(36px,8vw,95px) 0}
+main>div{min-width:0}
+p,h1,h2{margin:0}
+h1{font:normal clamp(40px,5.3vw,64px)/1.07 ui-serif,Georgia,serif;letter-spacing:-.03em;text-wrap:balance;margin:12px 0 18px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#315b89}
+#lead{font-size:18px;color:#37485c}
+.exercise{margin-top:30px;border-top:1px solid #dedcd5;padding-top:20px}
+h2{font-size:17px}
+#brief,#sample-result{font-size:15px;margin-top:8px}
+#sample-result{min-height:3em;font-weight:600}
+#sample-result[data-code=DIFFERENT_BYTES]{color:#963d19}
+.choices{margin-top:14px}
+button{color:inherit;cursor:pointer;font:inherit;font-weight:600;min-height:44px;min-width:44px;padding:8px 18px;border:1px solid #adbccd;border-radius:30px;background:transparent}
+nav button{font-size:14px;border:0;padding:4px}
+button[aria-pressed=true]{background:#012454;color:white}
+button:hover,a:hover{text-decoration:underline}
+button:focus-visible,a:focus-visible{outline:3px solid #09649b;outline-offset:3px}
+#limits,footer{color:#526174;font-size:14px}
+#limits{margin:16px 8px;line-height:1.55}
+humanorigin-pair-check{border-radius:20px;box-shadow:0 12px 36px #0124540a}
+footer{border-top:1px solid #dedcd5;margin-bottom:16px}
+a{color:#244f81;text-underline-offset:4px}
+@media(max-width:760px){
+  main{display:flex;flex-direction:column;gap:14px;padding:24px 0}
+  main>div:first-child{display:contents}
+  h1{margin:0}
+  .exercise{order:1;margin-top:0}
+  #lead{margin-bottom:8px;font-size:16px}
+  header{padding:10px 0}
+}
+</style>
+  <script type="module">// Match the selected document against the digest declared in a VS Code Record.
+// A matching digest does not validate the signature, claims or author.
+const texts = {
+  en: {
+    NEED_PAIR: 'Choose the saved document and its HumanOrigin Record.',
+    TOO_LARGE: 'This example accepts documents up to 16 MiB and Records up to 4 MiB.',
+    BAD_RECORD: 'Choose a supported HumanOrigin Record from VS Code.',
+    READ_ERROR: 'Could not read the files. Select both again.',
+    NO_CRYPTO: 'Use a secure browser context or a recent Node.js version.',
+    DIFFERENT_BYTES: 'The file differs from the size or digest declared in the Record. Check the original file.',
+    COMPARE_IN_VERIFY: 'The file matches the declared digest. The signature was not checked. Open Verify and select both files together.'
+  },
+  fr: {
+    NEED_PAIR: 'Sélectionnez le document enregistré et sa preuve HumanOrigin.',
+    TOO_LARGE: 'Cet exemple accepte un document de 16 Mio et une preuve de 4 Mio au maximum.',
+    BAD_RECORD: 'Sélectionnez une preuve HumanOrigin compatible issue de VS Code.',
+    READ_ERROR: 'Lecture impossible. Sélectionnez de nouveau les deux fichiers.',
+    NO_CRYPTO: 'Utilisez un navigateur en contexte sécurisé ou une version récente de Node.js.',
+    DIFFERENT_BYTES: 'La taille ou l’empreinte du fichier diffère de celle déclarée dans la preuve. Retrouvez le fichier d’origine.',
+    COMPARE_IN_VERIFY: 'Le fichier correspond à l’empreinte déclarée. La signature n’a pas été vérifiée. Ouvrez Verify et sélectionnez les deux fichiers ensemble.'
+  }
+};
+
+/** document and record must be File or Blob objects. No file is sent or saved. */
+async function checkPair(document, record, locale = 'en') {
+  const copy = /^fr(?:-|$)/i.test(locale) ? texts.fr : texts.en;
+  const result = code => ({
+    code,
+    message: copy[code],
+    url: code === 'COMPARE_IN_VERIFY' ? 'https://verify.humanorigin.io/' : null
+  });
+  if (!(document instanceof Blob) || !(record instanceof Blob)) return result('NEED_PAIR');
+  if (document.size > 16 * 1024 * 1024 || record.size > 4 * 1024 * 1024) return result('TOO_LARGE');
+  if (!globalThis.crypto?.subtle) return result('NO_CRYPTO');
+
+  let data;
+  try { data = await record.arrayBuffer(); }
+  catch { return result('READ_ERROR'); }
+
+  let parsed;
+  try { parsed = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(data)); }
+  catch { return result('BAD_RECORD'); }
+
+  const artifact = parsed?.artifact;
+  if (parsed?.schema !== 'ho-evidence/1.0' ||
+      parsed.process_evidence?.adapter !== 'vscode-text-document' ||
+      typeof parsed.signature?.signature_b64 !== 'string' || !parsed.signature.signature_b64.trim() ||
+      typeof artifact?.sha256 !== 'string' || !/^[a-f0-9]{64}$/i.test(artifact.sha256) ||
+      !Number.isSafeInteger(artifact.size_bytes) || artifact.size_bytes < 0) {
+    return result('BAD_RECORD');
+  }
+  if (document.size !== artifact.size_bytes) return result('DIFFERENT_BYTES');
+
+  try {
+    const hash = await globalThis.crypto.subtle.digest('SHA-256', await document.arrayBuffer());
+    const hex = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('');
+    return result(hex === artifact.sha256.toLowerCase() ? 'COMPARE_IN_VERIFY' : 'DIFFERENT_BYTES');
+  } catch {
+    return result('READ_ERROR');
+  }
+}
+
+
+
+const words = {
+  en: {
+    title: 'Compare two files', document: 'Saved file', record: 'Record from VS Code',
+    fileHint: 'Original file · up to 16 MiB', recordHint: 'JSON · up to 4 MiB',
+    choose: 'Choose', change: 'Change', reset: 'Clear files', verify: 'Open Verify ↗',
+    privacy: 'Selecting both files starts a local comparison. This component sends neither file.',
+    NEED_PAIR: 'Choose the saved file and the matching Record.',
+    NEED_RECORD: 'Now choose the Record from VS Code.',
+    NEED_DOCUMENT: 'Now choose the saved file.',
+    CHECKING: 'Comparing the file with the declared fingerprint…',
+    TOO_LARGE: 'Choose a file up to 16 MiB and a Record up to 4 MiB.',
+    BAD_RECORD: 'Choose the original JSON Record exported by HumanOrigin for VS Code.',
+    READ_ERROR: 'Could not read the selection. Clear the files and try again.',
+    NO_CRYPTO: 'Open this page over HTTPS or on localhost to compare files.',
+    DIFFERENT_BYTES: 'The file differs from the size or fingerprint declared in the Record. Try the original file.',
+    COMPARE_IN_VERIFY: 'The file matches the declared fingerprint. The signature was not checked. Open Verify and select both files again.'
+  },
+  fr: {
+    title: 'Comparer deux fichiers', document: 'Fichier enregistré', record: 'Preuve de VS Code',
+    fileHint: 'Fichier original · 16 Mio maximum', recordHint: 'JSON · 4 Mio maximum',
+    choose: 'Choisir', change: 'Changer', reset: 'Effacer la sélection', verify: 'Ouvrir Verify ↗',
+    privacy: 'La sélection des deux fichiers lance une comparaison locale. Ce composant ne les transmet pas.',
+    NEED_PAIR: 'Choisissez le fichier enregistré et sa preuve.',
+    NEED_RECORD: 'Choisissez ensuite la preuve issue de VS Code.',
+    NEED_DOCUMENT: 'Choisissez ensuite le fichier enregistré.',
+    CHECKING: 'Comparaison du fichier avec l’empreinte déclarée…',
+    TOO_LARGE: 'Limitez le fichier à 16 Mio et sa preuve à 4 Mio.',
+    BAD_RECORD: 'Choisissez la preuve JSON originale exportée par HumanOrigin pour VS Code.',
+    READ_ERROR: 'Lecture impossible. Effacez la sélection et recommencez.',
+    NO_CRYPTO: 'Ouvrez cette page en HTTPS ou sur localhost pour comparer les fichiers.',
+    DIFFERENT_BYTES: 'La taille ou l’empreinte du fichier diffère de celle déclarée dans la preuve. Essayez le fichier original.',
+    COMPARE_IN_VERIFY: 'L’empreinte correspond. La signature n’a pas été vérifiée. Ouvrez Verify et sélectionnez à nouveau les deux fichiers.'
+  }
+};
+
+// File reads cannot always be aborted. Only the newest selection may update the view.
+function createPairSession(update) {
+  let revision = 0;
+  return async (file, record) => {
+    const current = ++revision;
+    if (!file || !record) return update('NEED_PAIR');
+    update('CHECKING');
+    if (current !== revision) return;
+    let code;
+    try { ({ code } = await checkPair(file, record)); }
+    catch { code = 'READ_ERROR'; }
+    if (current === revision) update(code);
+  };
+}
+
+const css = `
+:host {display:block;min-width:0;color-scheme:light}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+section {font:normal 16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  color:#182f4b;background:white;border:1px solid #d5dce5;border-radius:20px;
+  padding:clamp(16px,4vw,28px);overflow-wrap:anywhere;container-type:inline-size}
+.top, .row, .actions {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top {flex-wrap:wrap;gap:4px 12px}
+h2,p {margin:0}
+h2 {font-weight:600;line-height:1.3;font-size:19px;color:#012454;letter-spacing:-.4px}
+#privacy {font-size:14px;color:#526174;line-height:1.55;margin:6px 0 18px}
+.row {padding:15px 0;border-top:1px solid #e0e5ec;position:relative;cursor:pointer}
+.label {flex:1;min-width:0;font-size:15px;font-weight:650}
+bdi {display:block;font-size:13px;font-weight:400;color:#516378;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input {position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+.pick,#verify {display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:8px 16px;border:1px solid #aebed3;border-radius:999px;color:#012454;font-size:14px;font-weight:650}
+.row:hover .pick {background:#e7eff8}
+.row:focus-within .pick,button:focus-visible,a:focus-visible {outline:3px solid #1267b2;outline-offset:3px}
+#status {padding:14px 16px;font-size:15px;color:#78300b;background:#fff0df;border-radius:12px}
+#status[data-code=NEED_PAIR],#status[data-code=CHECKING] {color:#274966;background:#eef3f8}
+#status[data-code=COMPARE_IN_VERIFY] {color:#124f50;background:#e4f3f0}
+button {border:none;background:none;cursor:pointer;color:#274f7b;text-decoration:underline;
+  text-underline-offset:3px;padding:4px 0;font:inherit;font-size:14px;min-height:44px}
+button:disabled {color:#657387;text-decoration:none;cursor:default}
+#verify {text-decoration:none;background:#012454;color:white;margin-top:16px;border-color:#012454}
+#verify:hover {text-decoration:underline}
+@container (max-width:320px) {
+  .row {gap:8px;align-items:flex-start;flex-direction:column}
+  .label {width:100%;flex:auto}
+  .pick,#verify {width:100%}
+}
+@media (forced-colors:active) { .row:focus-within .pick {outline:3px solid Highlight} }
+`;
+
+const elementName = 'humanorigin-pair-check';
+if (globalThis.customElements && !customElements.get(elementName)) {
+  class HumanOriginPairCheck extends HTMLElement {
+    static observedAttributes = ['lang'];
+    #code = 'NEED_PAIR';
+    #inputs = {};
+    #form;
+    #read = createPairSession(code => {
+      this.#code = code;
+      this.#render();
+      if (this.isConnected) this.dispatchEvent(new CustomEvent('humanorigin-pair', {
+        bubbles: true, composed: true, detail: Object.freeze({ code })
+      }));
+    });
+
+    constructor() {
+      super();
+      const root = this.attachShadow({ mode: 'open' });
+      const element = (tag, id, parent, attrs = {}) => {
+        const node = document.createElement(tag);
+        node.id = id;
+        for (const [k,v] of Object.entries(attrs)) node.setAttribute(k, v);
+        parent.append(node);
+        return node;
+      };
+      if ('adoptedStyleSheets' in root && globalThis.CSSStyleSheet?.prototype.replaceSync) {
+        const sheet = new CSSStyleSheet();
+        sheet.replaceSync(css);
+        root.adoptedStyleSheets = [sheet];
+      } else {
+        element('style', 'style', root).textContent = css;
+      }
+      const section = element('section', 'panel', root, { 'aria-labelledby': 'title' });
+      const top = element('div', 'top', section, { class: 'top' });
+      element('h2','title',top);
+      element('button','reset',top,{ type:'button' }).addEventListener('click', () => {
+        this.reset();
+        this.#inputs.document.focus();
+      });
+      element('p','privacy',section);
+      for (const id of ['document', 'record']) {
+        const row = element('label', id+'Row', section, { class: 'row', for: id });
+        const label = element('span', id+'Label', row, { class: 'label' });
+        element('span', id+'Title', label);
+        element('bdi', id+'Hint', label);
+        element('span', id+'Action', row, { class: 'pick', 'aria-hidden': 'true' });
+        const input = element('input', id, row, {
+          type: 'file', 'aria-labelledby': id+'Title', 'aria-describedby': id+'Hint privacy'
+        });
+        if (id === 'record') input.accept = '.json,application/json';
+        this.#inputs[id] = input;
+        input.addEventListener('change', () => this.#read(this.#one('document'), this.#one('record')));
+      }
+      element('p','status',section,{ role:'status', 'aria-live':'polite', 'aria-atomic':'true' });
+      element('a','verify',section,{ rel:'noopener noreferrer', target:'_blank', hidden:'' });
+    }
+
+    connectedCallback() {
+      this.#form = this.closest('form');
+      this.#form?.addEventListener('reset',this.#resetForm);
+      this.#render();
+    }
+    disconnectedCallback() {
+      this.#form?.removeEventListener('reset',this.#resetForm);
+      this.#form = null;
+      this.reset();
+    }
+    #resetForm = () => this.reset();
+    attributeChangedCallback() { if (this.isConnected) this.#render(); }
+    #one(id) {
+      const files = this.#inputs[id].files;
+      return files.length === 1 ? files[0] : null;
+    }
+    reset() {
+      for (const input of Object.values(this.#inputs)) input.value = '';
+      this.#read(null, null);
+    }
+    get code() { return this.#code; }
+    #render() {
+      const get = id => this.shadowRoot.getElementById(id);
+      const lang = /^fr(?:-|$)/i.test(this.closest('[lang]')?.lang || this.ownerDocument.documentElement.lang || navigator.language) ? 'fr' : 'en';
+      const text = words[lang];
+      get('panel').lang = lang;
+      for (const id of ['title','privacy','reset','verify']) get(id).textContent = text[id];
+      for (const id of ['document','record']) {
+        const file = this.#one(id);
+        get(id+'Title').textContent = text[id];
+        get(id+'Hint').textContent = file?.name || text[id === 'document' ? 'fileHint' : 'recordHint'];
+        get(id+'Action').textContent = file ? text.change : text.choose;
+      }
+      const doc = this.#one('document'), record = this.#one('record');
+      get('reset').disabled = !doc && !record;
+      const code = this.#code;
+      get('status').dataset.code = code;
+      get('status').textContent = code === 'NEED_PAIR' && doc ? text.NEED_RECORD
+        : code === 'NEED_PAIR' && record ? text.NEED_DOCUMENT : text[code];
+      const link = get('verify');
+      link.hidden = code !== 'COMPARE_IN_VERIFY';
+      if (link.hidden) link.removeAttribute('href');
+      else link.href = 'https://verify.humanorigin.io/';
+    }
+  }
+  customElements.define(elementName, HumanOriginPairCheck);
+}
+
+
+
+
+const labels = {
+  fr: {
+    heading: 'Est-ce le bon fichier ?',
+    lead: 'Avant de le partager, comparez le fichier enregistré à l’empreinte déclarée dans sa preuve HumanOrigin.',
+    'sample-title': 'Essai avec deux copies fictives',
+    brief: 'Le rendez-vous était fixé à 09:00. Quelle copie correspond à l’original ?',
+    limits: 'Une empreinte concordante ne valide ni une signature ni une identité. N’importe qui peut écrire une empreinte correspondante.',
+    developers: 'Guide d’intégration', local: 'Cet exercice fonctionne sur votre appareil.',
+    COMPARE_IN_VERIFY: 'L’empreinte correspond. Cet exemple fictif n’a pas de signature valide.',
+    DIFFERENT_BYTES: 'Un seul chiffre a changé. L’empreinte est différente.',
+    CHECKING: 'Comparaison en cours…', error: 'Ouvrez cette page en HTTPS ou sur localhost.'
+  },
+  en: {
+    heading: 'Is this the right file?',
+    lead: 'Compare your saved file with the fingerprint in its HumanOrigin Record before sharing.',
+    'sample-title': 'Try a fictional example',
+    brief: 'The appointment was set for 09:00. Which copy matches the original?',
+    limits: 'Matching bytes alone cannot identify the author or validate a signature. Anyone can write a matching fingerprint.',
+    developers: 'Integration guide', local: 'The example runs on this device.',
+    COMPARE_IN_VERIFY: 'The fingerprint matches. This fictional example has no valid signature.',
+    DIFFERENT_BYTES: 'One digit changed. The fingerprint is different.',
+    CHECKING: 'Comparing…', error: 'Open this page over HTTPS or on localhost.'
+  }
+};
+
+const byId = id => document.getElementById(id);
+const result = byId('sample-result');
+let lang;
+function show(code) {
+  result.dataset.code = code;
+  result.textContent = code ? labels[lang][code] || labels[lang].error : '';
+}
+function switchTo(locale) {
+  lang = /^fr(?:-|$)/i.test(locale) ? 'fr' : 'en';
+  document.documentElement.lang = lang;
+  document.title = 'HumanOrigin · ' + labels[lang].heading;
+  document.querySelector('nav').setAttribute('aria-label', lang === 'fr' ? 'Langue' : 'Language');
+  document.querySelector('humanorigin-pair-check').lang = lang;
+  for (const id of ['fr','en']) byId(id).setAttribute('aria-pressed',String(lang === id));
+  for (const [id,label] of Object.entries(labels[lang])) {
+    if (byId(id)) byId(id).textContent = label;
+  }
+  show(result.dataset.code || '');
+}
+for (const id of ['fr','en']) byId(id).onclick = () => switchTo(id);
+switchTo(new URLSearchParams(location.search).get('lang') || navigator.language);
+
+// Both sample files and these incomplete, deliberately unsigned fields stay in memory.
+const metadata = new Blob([JSON.stringify({
+  schema:'ho-evidence/1.0', process_evidence:{ adapter:'vscode-text-document' },
+  artifact:{ size_bytes:5, sha256:'25aeadb0f215fe7bf84a0a4cefc1c3029fc30b65dede33d00f55f9d9fad27cca' },
+  signature:{ signature_b64:'fictional-example-not-a-signature' }
+})]);
+let sampleRevision = 0;
+const buttons = [byId('sample-match'), byId('sample-change')];
+for (const button of buttons) button.onclick = async () => {
+  const revision = ++sampleRevision;
+  for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+  show('CHECKING');
+  const {code} = await checkPair(new Blob([button.textContent]), metadata, lang);
+  if (revision === sampleRevision) show(code);
+};
+</script>
+</head>
+<body>
+  <header>
+    <strong>HumanOrigin</strong>
+    <nav aria-label="Language">
+      <button id="fr" lang="fr" aria-label="Français">FR</button>
+      <button id="en" lang="en" aria-label="English">EN</button>
+    </nav>
+  </header>
+  <main>
+    <div>
+      <p class="kicker">Visual Studio Code</p>
+      <h1 id="heading">Is this the right file?</h1>
+      <p id="lead">Compare your saved file with the fingerprint in its HumanOrigin Record before sharing.</p>
+      <div class="exercise">
+        <h2 id="sample-title">Try a fictional example</h2>
+        <p id="brief">The appointment was set for 09:00. Which copy matches the original?</p>
+        <div class="choices">
+          <button id="sample-match" aria-pressed="false">09:00</button>
+          <button id="sample-change" aria-pressed="false">09:30</button>
+        </div>
+        <p id="sample-result" role="status" aria-atomic="true"></p>
+      </div>
+    </div>
+    <div>
+      <humanorigin-pair-check>
+        <p>This comparison needs JavaScript and HTTPS or localhost.</p>
+        <p lang="fr">La comparaison nécessite JavaScript et HTTPS ou localhost.</p>
+      </humanorigin-pair-check>
+      <p id="limits">Matching bytes alone cannot identify the author or validate a signature. Anyone can write a matching fingerprint.</p>
+    </div>
+  </main>
+  <footer>
+    <span id="local">The example runs on this device.</span>
+    <a id="developers" href="https://github.com/427h5dvrch-lang/human-origin/tree/main/examples/web-pair">Integration guide</a>
+  </footer>
+</body>
+</html>
