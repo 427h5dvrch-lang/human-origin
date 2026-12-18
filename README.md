@@ -15,7 +15,7 @@ Utilisez Microsoft Word pour ordinateur. Téléchargez l’application adaptée 
 | Ordinateur | Téléchargement direct |
 | --- | --- |
 | Mac avec puce Apple | [HumanOrigin 0.3.8 · DMG](https://github.com/427h5dvrch-lang/human-origin/releases/download/v0.3.8/HumanOrigin_0.3.8_aarch64.dmg) |
-| Windows x64 | [HumanOrigin 0.3.7 · EXE](https://github.com/427h5dvrch-lang/human-origin/releases/download/v0.3.7/HumanOrigin_0.3.7_aarch64.dmg) |
+| Windows x64 | [HumanOrigin 0.3.7 · EXE](https://github.com/427h5dvrch-lang/human-origin/releases/download/v0.3.7/HumanOrigin_0.3.7_x64-setup.exe) |
 
 Sur Mac, installez la 0.3.8 manuellement si la mise à jour automatique ne la propose pas. [Page de téléchargement](https://humanorigin.io/telecharger)
 
@@ -33,7 +33,7 @@ La preuve porte sur les éléments observés et le fichier précis auquel elle e
 
 ### Create evidence with Word
 
-Use Microsoft Word for desktop. Install [HumanOrigin 0.3.8 for Apple silicon Macs](https://github.com/427h5dvrch-lang/human-origin/releases/download/v0.3.8/HumanOrigin_0.3.8_aarch64.dmg) or [0.3.7 for Windows x64](https://github.com/427h5dvrch-lang/human-origin/releases/download/v0.3.7/HumanOrigin_0.3.7_aarch64.dmg) and connect Word from the app. Mac users may need to install 0.3.8 manually.
+Use Microsoft Word for desktop. Install [HumanOrigin 0.3.8 for Apple silicon Macs](https://github.com/427h5dvrch-lang/human-origin/releases/download/v0.3.8/HumanOrigin_0.3.8_aarch64.dmg) or [0.3.7 for Windows x64](https://github.com/427h5dvrch-lang/human-origin/releases/download/v0.3.7/HumanOrigin_0.3.7_x64-setup.exe) and connect Word from the app. Mac users may need to install 0.3.8 manually.
 
 1. Start a new test document in HumanOrigin before writing. Use fictional text.
 2. Save it in Word. Finalize it in HumanOrigin and copy the verification link.
@@ -55,9 +55,9 @@ La version 0.1.5 exclut les dossiers des nouvelles preuves et refuse d’écrase
 
 Version 0.1.5 omits folder names in new Records and refuses to overwrite an existing file. It uses a temporary test signing key. File names and timestamps remain visible in the Record.
 
-**Avant de partager une ancienne preuve**, inspectez le JSON localement. Un Record créé avec la version 0.1.2 peut inclure des noms de dossiers ou un chemin complet. Gardez-le privé s’il contient des informations sensibles. Ne modifiez pas la preuve. Enregistrez toujours le Record sous un nom distinct et neuf pour préserver le document source.
+**Avant de partager une ancienne preuve**, inspectez le JSON localement. Un Record créé avec la version 0.1.2 ou 0.1.4 peut inclure des noms de dossiers ou un chemin complet. Gardez-le privé s’il contient des informations sensibles. Ne modifiez pas la preuve. Enregistrez toujours le Record sous un nom distinct et neuf pour préserver le document source.
 
-**Before sharing older evidence**, inspect the JSON locally. A Record created with version 0.1.2 may include folder names or a full path. Keep it private if it contains sensitive information. Leave the Record unchanged. Always save a new Record to a separate, unused file to protect the source document.
+**Before sharing older evidence**, inspect the JSON locally. A Record created with version 0.1.2 or 0.1.4 may include folder names or a full path. Keep it private if it contains sensitive information. Leave the Record unchanged. Always save a new Record to a separate, unused file to protect the source document.
 
 ### Intégration · Developer example
 
@@ -74,6 +74,6 @@ SHA-256 · `ad951faafed1700f9689da8d915d55eb36f588dfccf661a8a7bef4b046b01446`
 | Installer | SHA-256 |
 | --- | --- |
 | macOS 0.3.8 | `2fc4b1ca8a50c3d3384ac66717890c7552a63e5a79408ab5c548dfcc0aec6e11` |
-| Windows 0.3.7 | `ad2f641532425d283299e61706ada42d02b587f130f732ed1db695f22cb51669` |
+| Windows 0.3.7 | `b362065dd1a84313666934d715cc999f88c9c3e7c669fc04a466ac7d0f2ac580` |
 
 © 2024–2026 HumanOrigin.
