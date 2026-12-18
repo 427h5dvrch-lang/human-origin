@@ -8,6 +8,8 @@
 
 **[Défi en 30 secondes](https://humanorigin-compare.fizzynylon128.chatgpt.site/?lang=fr)** · Retrouvez l’invitation envoyée parmi deux fichiers texte qui diffèrent d’un chiffre. Votre navigateur compare leurs empreintes, sans installation ni dépôt de fichier. Cet exercice ne vérifie aucune signature.
 
+[**Comparer plusieurs versions d’un texte**](https://humanorigin-compare.fizzynylon128.chatgpt.site/versions/) · Essayez quatre copies fictives ou choisissez une preuve VS Code et jusqu’à vingt fichiers. Le prototype signale les doublons et aide à comprendre les différences de fins de ligne ou d’accents. La signature se vérifie séparément dans Verify. [Version hors ligne](https://humanorigin-compare.fizzynylon128.chatgpt.site/versions/HumanOrigin-Revisions.html).
+
 [Télécharger l’exercice bilingue « Deux invitations »](https://github.com/427h5dvrch-lang/human-origin/raw/95536035b8f255cff77836eb20e5afdc954afca9/examples/HumanOrigin-Compare.html). Enregistrez le fichier HTML et ouvrez-le dans un navigateur récent. Il compare deux exemples Word fictifs sur votre appareil, sans preuve HumanOrigin. Pour une vérification réelle, suivez les étapes ci-dessous.
 
 ### Créer une preuve avec Word
@@ -34,6 +36,8 @@ La preuve porte sur les éléments observés et le fichier précis auquel elle e
 **Which version did you receive?** HumanOrigin records selected events with your consent and binds evidence to the final file. Recipients can check the file in [Verify](https://verify.humanorigin.io/) without an account or installation.
 
 **[Take the 30-second challenge](https://humanorigin-compare.fizzynylon128.chatgpt.site/?lang=en)** · Two invitations differ by one digit. Can you spot the one that was sent? Your browser compares fingerprints locally. No upload or installation is required. This exercise does not check a signature.
+
+[**Compare several revisions**](https://humanorigin-compare.fizzynylon128.chatgpt.site/versions/) · Try four fictional copies or choose a VS Code Record and up to twenty files. This prototype highlights duplicate matches and helps explain line ending or Unicode differences. Check the signature separately in Verify. [Offline version](https://humanorigin-compare.fizzynylon128.chatgpt.site/versions/HumanOrigin-Revisions.html).
 
 [Download the “Two invitations” exercise](https://github.com/427h5dvrch-lang/human-origin/raw/95536035b8f255cff77836eb20e5afdc954afca9/examples/HumanOrigin-Compare.html). Save the HTML file and open it in a recent browser. It compares two fictional Word files locally using their fingerprints. It contains no HumanOrigin proof. To test a real proof, follow the steps below.
 
