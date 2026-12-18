@@ -1,0 +1,51 @@
+name: Check HumanOrigin 0.3.7 WinGet manifests and the public installer
+'on':
+  push:
+    branches: ['candidate/winget-037-20261218']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate the four localized manifests with WinGet
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $manifest = 'manifests/d/DazeasCorp/HumanOrigin/0.3.7'
+          $installer = Get-Content -Raw "$manifest/DazeasCorp.HumanOrigin.installer.yaml"
+          if (!(($installer.Contains('InstallerUrl: https://github.com/427h5dvrch-lang/human-origin/releases/download/v0.3.7/HumanOrigin_0.3.7_x64-setup.exe')) -and ($installer.Contains('InstallerSha256: B362065DD1A84313666934D715CC999F88C9C3E7C669FC04A466AC7D0F2AC580')))) { throw 'Unexpected installer' }
+          if ((Get-ChildItem "$manifest/*.yaml").Count -ne 4) { throw 'Unexpected manifest count' }
+          winget --version
+          winget validate --manifest "$manifest" --disable-interactivity
+          if ($LASTEXITCODE -ne 0) { throw "WinGet validation failed $LASTEXITCODE" }
+          Write-Host 'MANIFESTS_VALIDATED'
+      - name: Verify the signed public EXE, install silently and uninstall in this disposable user profile
+        if: ${{ !cancelled() }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $package = Join-Path $env:RUNNER_TEMP 'HumanOrigin_0.3.7_x64-setup.exe'
+          $folder = Join-Path $env:LOCALAPPDATA 'HumanOrigin'
+          $app = Join-Path $folder 'HumanOrigin.exe'
+          $uninstall = Join-Path $folder 'uninstall.exe'
+          if (Test-Path $folder) { throw 'Not an empty test profile' }
+          Invoke-WebRequest -Uri 'https://github.com/427h5dvrch-lang/human-origin/releases/download/v0.3.7/HumanOrigin_0.3.7_x64-setup.exe' -OutFile $package -TimeoutSec 90
+          if ((Get-FileHash -Algorithm SHA256 $package).Hash -ne 'B362065DD1A84313666934D715CC999F88C9C3E7C669FC04A466AC7D0F2AC580') { throw 'Unexpected installer digest' }
+          if ((Get-AuthenticodeSignature $package).Status -ne 'Valid') { throw 'Invalid installer signature' }
+          Write-Host 'DIGEST_AND_AUTHENTICODE_OK'
+          $installed = Start-Process -FilePath $package -ArgumentList '/S' -Wait -PassThru
+          if ($installed.ExitCode -ne 0) { throw 'Silent installation failed' }
+          if (!(Test-Path $app) -or !(Test-Path $uninstall)) { throw 'Missing app or uninstaller' }
+          $version = (Get-Item $app).VersionInfo.ProductVersion
+          if ($version -notmatch '^0\.3\.7(\.0)?$') { throw "Unexpected version $version" }
+          Write-Host "INSTALLED $version"
+          $removed = Start-Process -FilePath $uninstall -ArgumentList '/S' -Wait -PassThru
+          if ($removed.ExitCode -ne 0) { throw 'Silent removal failed' }
+          for ($i=0; $i -lt 20 -and ((Test-Path $app) -or (Test-Path $uninstall)); $i++) { Start-Sleep -Seconds 1 }
+          if ((Test-Path $app) -or (Test-Path $uninstall)) { throw 'Installation binaries still present' }
+          Write-Host 'REMOVED_OK'

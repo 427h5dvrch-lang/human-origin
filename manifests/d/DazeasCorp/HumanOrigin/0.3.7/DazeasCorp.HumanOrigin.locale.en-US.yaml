@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+
+PackageIdentifier: DazeasCorp.HumanOrigin
+PackageVersion: 0.3.7
+PackageLocale: en-US
+Publisher: DAZEAS CORP
+PackageName: HumanOrigin
+PackageUrl: https://humanorigin.io/telecharger
+License: Proprietary
+ShortDescription: Create a verifiable record while working in Microsoft Word and let a recipient check the file they received.
+Description: HumanOrigin records the parts of a Word editing session it observes and links the resulting proof to the finished document. Send the document and its proof link to a recipient, who can check the file in their browser. This release requires the desktop edition of Microsoft Word to create a proof.
+Tags:
+  - docx
+  - provenance
+  - word
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0
