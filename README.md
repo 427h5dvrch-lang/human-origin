@@ -63,6 +63,16 @@ Since 0.1.5, the extension omits folder names in new Records and refuses to over
 
 **Before sharing older evidence**, inspect the JSON locally. A Record created with version 0.1.2 or 0.1.4 may include folder names or a full path. Keep it private if it contains sensitive information. Leave the Record unchanged. Always save a new Record to a separate, unused file to protect the source document.
 
+### Comparer avant l’envoi · Check before sharing
+
+[Essayer sans installation · Try offline (HTML)](https://github.com/427h5dvrch-lang/human-origin/raw/refs/heads/main/examples/web-pair/HumanOrigin-Check.html) · [Kit web FR/EN (ZIP)](https://github.com/427h5dvrch-lang/human-origin/raw/refs/heads/main/downloads/HumanOrigin-Web-Pair.zip) · [Documentation et code · Integration guide](examples/web-pair/)
+
+Ouvrez le fichier HTML dans un navigateur récent. Essayez les deux horaires fictifs ou choisissez un fichier et sa preuve VS Code. Vous pouvez ajouter ce contrôle à un formulaire existant. Les fichiers restent sur votre appareil dans cette démo.
+
+Open the HTML file in a recent browser. Try the two fictional appointment times or choose a saved file and its VS Code Record. You can add this local comparison to an existing form. This demo keeps both files on your device.
+
+**Limite · Scope** — La comparaison porte sur la taille et l’empreinte déclarées. Vérifiez la signature séparément dans [Verify](https://verify.humanorigin.io/). The comparison checks the declared size and fingerprint. Use Verify separately to check the signature.
+
 ### Intégration · Developer example
 
 [Télécharger les quatre fichiers · Download the four files (ZIP)](https://github.com/427h5dvrch-lang/human-origin/raw/refs/heads/main/downloads/HumanOrigin-Verify-VSCode.zip) · [Tests et code · Tests and source](examples/verify-vscode/)

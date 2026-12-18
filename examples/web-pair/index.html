@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>HumanOrigin · Check a file and Record</title>
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="./demo.mjs"></script>
+</head>
+<body>
+  <header>
+    <strong>HumanOrigin</strong>
+    <nav aria-label="Language">
+      <button id="fr" lang="fr" aria-label="Français">FR</button>
+      <button id="en" lang="en" aria-label="English">EN</button>
+    </nav>
+  </header>
+  <main>
+    <div>
+      <p class="kicker">Visual Studio Code</p>
+      <h1 id="heading">Is this the right file?</h1>
+      <p id="lead">Compare your saved file with the fingerprint in its HumanOrigin Record before sharing.</p>
+      <div class="exercise">
+        <h2 id="sample-title">Try a fictional example</h2>
+        <p id="brief">The appointment was set for 09:00. Which copy matches the original?</p>
+        <div class="choices">
+          <button id="sample-match" aria-pressed="false">09:00</button>
+          <button id="sample-change" aria-pressed="false">09:30</button>
+        </div>
+        <p id="sample-result" role="status" aria-atomic="true"></p>
+      </div>
+    </div>
+    <div>
+      <humanorigin-pair-check>
+        <p>This comparison needs JavaScript and HTTPS or localhost.</p>
+        <p lang="fr">La comparaison nécessite JavaScript et HTTPS ou localhost.</p>
+      </humanorigin-pair-check>
+      <p id="limits">Matching bytes alone cannot identify the author or validate a signature. Anyone can write a matching fingerprint.</p>
+    </div>
+  </main>
+  <footer>
+    <span id="local">The example runs on this device.</span>
+    <a id="developers" href="./README.md">Integration guide</a>
+  </footer>
+</body>
+</html>
